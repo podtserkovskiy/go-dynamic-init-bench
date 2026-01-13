@@ -26,6 +26,6 @@ Results
 | Dynamic initializers | out/variables.go | 61.79s |
 | Static initializers | out/static-variables.go | 5.103s |
 | Functions | out/functions.go | 22.409s |
-| Optimized | out/opt-variables.go | 6.399s |
+| Optimized | out/opt-variables.go | 14.673s |
 
 

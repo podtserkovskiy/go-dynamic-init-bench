@@ -68,6 +68,8 @@ func generateGoFileWithOptimisedVariables(filePath string, n int) error {
 
 	file.WriteString("package foo\n\n")
 
+	file.WriteString("import \"fmt\"\n\n")
+
 	for i := 1; i <= n; i++ {
 		variableCode := fmt.Sprintf("var OVariable%d string\n", i)
 		file.WriteString(variableCode)
@@ -78,7 +80,7 @@ func generateGoFileWithOptimisedVariables(filePath string, n int) error {
 	for i := 1; i <= n; i += 1000 {
 		initFunctionCode := fmt.Sprintf("func init() {\n")
 		for j := i; j < i+1000 && j <= n; j++ {
-			initFunctionCode += fmt.Sprintf("\tOVariable%d = `hello`\n", j)
+			initFunctionCode += fmt.Sprintf("\tOVariable%d = fmt.Sprint(`hello`)\n", j)
 		}
 		initFunctionCode += "}\n\n"
 		file.WriteString(initFunctionCode)
